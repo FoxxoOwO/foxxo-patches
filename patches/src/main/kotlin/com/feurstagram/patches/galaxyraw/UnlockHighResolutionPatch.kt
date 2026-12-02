@@ -2,10 +2,13 @@ package com.feurstagram.patches.galaxyraw
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.feurstagram.patches.shared.Constants.COMPATIBILITY_GALAXYRAW
 
 /*
@@ -28,6 +31,9 @@ import com.feurstagram.patches.shared.Constants.COMPATIBILITY_GALAXYRAW
 
 /** `Ly4/e;` - the feature loader. */
 private const val FEATURE_LOADER = "Ly4/e;"
+
+/** The application class that aborts on startup when the signature permissions are gone. */
+private const val CAMERA_APPLICATION = "Lcom/samsung/android/app/galaxyraw/CameraApplication;"
 
 private const val BOOLEAN_ACCESSOR = "e"
 private const val STRING_ACCESSOR = "c"
@@ -53,24 +59,53 @@ private val MODELS_24MP = listOf("SM-S928", "SM-S938")
 /**
  * Reports the 200 MP and high resolution features as supported and hands out the matching
  * resolutions, so the picture size menu offers them.
+ *
+ * The re-signed build also loses the signature permissions the store build is installed with, and
+ * `CameraApplication.onCreate` refuses to start without one of them, so that lookup is neutralised
+ * as well.
  */
 val unlockHighResolutionPatch = bytecodePatch(
     name = "Unlock 200 MP and high resolution",
     description = "Unlocks the 200 MP and high resolution picture sizes. The feature lookups " +
         "always answer \"supported\" and the resolutions are forced, so the picture size menu " +
-        "offers them; the 24 MP mode stays limited to the devices that support it.",
+        "offers them; the 24 MP mode stays limited to the devices that support it. The build also " +
+        "starts as a normal installed app, without the signature permissions of the store build.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GALAXYRAW)
 
     execute {
         unlockHighResolution()
+        allowUnprivilegedInstall()
     }
 }
 
 private fun BytecodePatchContext.unlockHighResolution() {
     forceBooleanFeatures()
     forceResolutions()
+}
+
+/**
+ * `CameraApplication.onCreate` asks the window manager for the camera cutout policy, which requires
+ * `android.permission.MANAGE_ACTIVITY_TASKS`. Only a signature-permission install has it, so a
+ * re-signed build throws `SecurityException` and never starts. The value is replaced by `0`
+ * (`nop` stands in for the `move-result` that must follow an invoke).
+ */
+private fun BytecodePatchContext.allowUnprivilegedInstall() {
+    val method = mutableClassDefBy(CAMERA_APPLICATION).methods
+        .singleOrNull { it.name == "onCreate" && it.parameterTypes.isEmpty() }
+        ?: throw PatchException("Could not find $CAMERA_APPLICATION->onCreate()")
+
+    val index = method.instructions.indexOfFirst {
+        val reference = (it as? ReferenceInstruction)?.reference
+        reference is MethodReference && reference.name == "getCameraCutoutSetting"
+    }
+    if (index < 0) {
+        throw PatchException("Could not find the camera cutout lookup in $CAMERA_APPLICATION->onCreate()")
+    }
+
+    method.replaceInstruction(index, "const/4 v0, 0x0")
+    method.replaceInstruction(index + 1, "nop")
 }
 
 /**

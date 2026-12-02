@@ -132,6 +132,8 @@ Unlocks the 200 MP and high resolution picture sizes:
 
 The values normally come from Samsung's feature extension package, so the patch supplies them itself. Class names are obfuscated per build, so the patch is declared compatible with 6.0.02.8 only and has to be re-verified for newer releases.
 
+The build also starts as a normally installed app: `CameraApplication.onCreate` asks the window manager for the camera cutout policy, which needs `MANAGE_ACTIVITY_TASKS` and crashes the app on a re-signed install, so that lookup is replaced by `0`.
+
 ---
 
 ## License
