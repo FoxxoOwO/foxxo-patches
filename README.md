@@ -108,5 +108,16 @@ The patch does not bundle expansion content: if a DLC asset pack is not already 
 
 ---
 
+## Expert RAW 200 MP (`com.samsung.android.app.galaxyraw`)
+
+### What the patch does
+Unlocks the 200 MP and high resolution picture sizes:
+- **Feature lookups:** `Ly4/e.e(String, boolean)` and `Ly4/e.c(String, String)` always report the 200 MP / high resolution features as supported and return the matching resolutions (`16320x12240`, `8160x6120`).
+- **Device gating:** 200 MP is only reported on the S23/S24/S25 Ultra (`Build.MODEL` starts with `SM-S918`, `SM-S928` or `SM-S938`), and the 24 MP mode only on the S24/S25 Ultra, where the S23 Ultra would break its picture size state.
+
+The values normally come from Samsung's feature extension package, so the patch supplies them itself. Class names are obfuscated per build, so the patch is declared compatible with 6.0.02.8 only and has to be re-verified for newer releases.
+
+---
+
 ## License
 [GPLv3](LICENSE)
