@@ -15,7 +15,7 @@ Or add manually in Morphe Manager:
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.10.1](https://github.com/FoxxoOwO/foxxo-patches/releases/tag/v1.10.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
+> **[v1.11.0](https://github.com/FoxxoOwO/foxxo-patches/releases/tag/v1.11.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;6 patches total
 <details open>
 <summary>Instagram&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
@@ -30,6 +30,21 @@ Or add manually in Morphe Manager:
 | [Chat only](#chat-only) | Turns Instagram into a chat-only messenger: opens Direct instead of the feed and removes the home feed, Reels, Explore, ads and suggestions, while the Stories tray stays visible. Long-press any bottom tab (or the Direct title) to open the Feurstagram settings. |  |
 | [Clone](#clone) | Renames the package and app label so the patched build installs alongside a stock Instagram instead of replacing it. | • Package name<br>• App name |
 | [Debug bridge](#debug-bridge) | Development only: exposes the Feurstagram settings over ADB broadcasts so they can be driven from a shell instead of the on-screen panel. |  |
+
+</details>
+
+<details open>
+<summary>Expert RAW&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**Supported versions:**
+
+| 6.0.02.8 |
+| :---: |
+
+| Patch | Description | Options |
+|----------|----------------|-----------|
+| [Unlock 200 MP and high resolution](#unlock-200-mp-and-high-resolution) | Unlocks the 200 MP and high resolution picture sizes. The feature lookups always answer "supported" and the resolutions are forced, so the picture size menu offers them; the 24 MP mode stays limited to the devices that support it. |  |
 
 </details>
 
