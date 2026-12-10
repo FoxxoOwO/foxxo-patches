@@ -1,3 +1,9 @@
+## [1.13.1](https://github.com/FoxxoOwO/foxxo-patches/compare/v1.13.0...v1.13.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **ci:** normalize gradlew.bat line endings ([cb7a3e3](https://github.com/FoxxoOwO/foxxo-patches/commit/cb7a3e30d670c1a9922afb0ac5c4dc29ffbe7578))
+
 ## [1.13.1-dev.1](https://github.com/FoxxoOwO/foxxo-patches/compare/v1.13.0...v1.13.1-dev.1) (2026-12-10)
 
 ### 🐛 Bug Fixes
