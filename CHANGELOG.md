@@ -1,3 +1,9 @@
+## [1.13.0-dev.1](https://github.com/FoxxoOwO/foxxo-patches/compare/v1.12.2-dev.1...v1.13.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* **instagram:** drop global accounts from inbox search ([5287458](https://github.com/FoxxoOwO/foxxo-patches/commit/528745864b81dcb420b803330ac660978d653aed))
+
 ## [1.12.2-dev.1](https://github.com/FoxxoOwO/foxxo-patches/compare/v1.12.1...v1.12.2-dev.1) (2026-12-10)
 
 ### 🐛 Bug Fixes
