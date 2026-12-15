@@ -119,7 +119,7 @@ Unlocks every expansion by rewriting a single function in the IL2CPP binary:
 
 Only the arm64 `libil2cpp.so` is patched; 32-bit devices keep the stock behaviour. The offsets are absolute file offsets in the 1.17.121 binary, so the patch is declared compatible with that build only and has to be re-verified for newer releases.
 
-The patch does not bundle expansion content: if a DLC asset pack is not already on the device, the game still has to fetch it from the store, which may fail on a re-signed build.
+Use the complete bundle (including `split_UnityDataAssetPack.apk`): an APKM with only the base and architecture splits hangs on the splash screen, in the patched build exactly like in stock, because the main asset pack is missing and never arrives.
 
 ---
 
