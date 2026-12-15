@@ -15,7 +15,7 @@ Or add manually in Morphe Manager:
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.13.1](https://github.com/FoxxoOwO/foxxo-patches/releases/tag/v1.13.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;6 patches total
+> **[v1.13.2](https://github.com/FoxxoOwO/foxxo-patches/releases/tag/v1.13.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;6 patches total
 <details open>
 <summary>Instagram&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
@@ -54,7 +54,7 @@ Or add manually in Morphe Manager:
 
 **Supported versions:**
 
-| 1.16.111 |
+| 1.17.121 |
 | :---: |
 
 | Patch | Description | Options |
